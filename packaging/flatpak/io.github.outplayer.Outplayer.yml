@@ -35,7 +35,6 @@ modules:
   - name: libplacebo
     buildsystem: meson
     config-opts:
-      - -Dlibdir=lib
       - -Dopengl=enabled
       - -Dvulkan=disabled
       - -Dshaderc=disabled
@@ -51,7 +50,6 @@ modules:
   - name: mpv
     buildsystem: meson
     config-opts:
-      - -Dlibdir=lib
       - -Dlibmpv=true
       - -Dcplayer=false
       - -Dbuild-date=false
