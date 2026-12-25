@@ -3,12 +3,19 @@ name: Release
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to build and publish (defaults to Cargo.toml version)"
+        required: false
+        default: "v1.0.0"
 
 permissions:
   contents: write
 
 jobs:
   build:
+    name: Build packages (${{ matrix.arch }})
     runs-on: ${{ matrix.runner }}
     strategy:
       fail-fast: false
@@ -24,22 +31,47 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - name: Verify tag matches Cargo.toml version
         run: |
-          version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
-          echo "package version: $version, tag: $GITHUB_REF_NAME"
-          test "v$version" = "$GITHUB_REF_NAME"
-      - name: Install packaging dependencies
+          version="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)"
+          tag="${{ github.event.inputs.tag || github.ref_name }}"
+          echo "package version: $version, tag: $tag"
+          test "v$version" = "$tag"
+      - name: Install packaging and AppImage dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            libgtk-4-dev libmpv-dev libx11-dev libxcb1-dev libxkbcommon-dev libwayland-dev zstd
+            libgtk-4-dev libmpv-dev libx11-dev libxcb1-dev libxkbcommon-dev libwayland-dev \
+            zstd patchelf file desktop-file-utils librsvg2-dev librsvg2-common \
+            libgdk-pixbuf-2.0-dev libglib2.0-bin gtk-update-icon-cache ffmpeg curl ca-certificates
           cargo install --locked cargo-deb cargo-generate-rpm
-      - run: bash scripts/build-all.sh
+      - name: Install linuxdeploy and GTK plugin
+        run: |
+          mkdir -p "$HOME/.local/bin"
+          curl -fsSL -o "$HOME/.local/bin/linuxdeploy-${{ matrix.arch }}.AppImage" \
+            "https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-${{ matrix.arch }}.AppImage"
+          curl -fsSL -o "$HOME/.local/bin/linuxdeploy-plugin-gtk.sh" \
+            "https://raw.githubusercontent.com/linuxdeploy/linuxdeploy-plugin-gtk/master/linuxdeploy-plugin-gtk.sh"
+          chmod +x "$HOME/.local/bin/linuxdeploy-${{ matrix.arch }}.AppImage" \
+            "$HOME/.local/bin/linuxdeploy-plugin-gtk.sh"
+      - name: Build release binary and distro packages
+        run: |
+          RUSTFLAGS="--remap-path-prefix=$HOME=/build --remap-path-prefix=$GITHUB_WORKSPACE=/src" \
+            bash scripts/build-all.sh
+      - name: Verify expected artifacts exist
+        run: |
+          ls -lh dist/
+          test -n "$(find dist -maxdepth 1 -name '*.deb' -print -quit)"
+          test -n "$(find dist -maxdepth 1 -name '*.rpm' -print -quit)"
+          test -n "$(find dist -maxdepth 1 -name '*.tar.zst' -print -quit)"
+          test -n "$(find dist -maxdepth 1 -name '*.AppImage' -print -quit)"
+          test -f dist/PKGBUILD
+          test -f dist/PKGBUILD-bin
       - uses: actions/upload-artifact@v4
         with:
           name: dist-${{ matrix.arch }}
           path: dist/
 
   flatpak:
+    name: Build Flatpak (${{ matrix.arch }})
     runs-on: ${{ matrix.runner }}
     strategy:
       fail-fast: false
@@ -51,12 +83,25 @@ jobs:
             runner: ubuntu-24.04-arm
     steps:
       - uses: actions/checkout@v4
-      - uses: flatpak/flatpak-github-actions/flatpak-builder@v6
+      - name: Install Flatpak builder
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends flatpak flatpak-builder ca-certificates
+          flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+      - name: Build Flatpak bundle
+        run: |
+          VERSION="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)"
+          flatpak-builder --user --force-clean --disable-rofiles-fuse \
+            --install-deps-from=flathub --repo=repo \
+            flatpak-build packaging/flatpak/io.github.outplayer.Outplayer.yml
+          flatpak build-bundle repo "Outplayer-${VERSION}-${{ matrix.arch }}.flatpak" \
+            io.github.outplayer.Outplayer \
+            --runtime-repo=https://flathub.org/repo/flathub.flatpakrepo
+          ls -lh "Outplayer-${VERSION}-${{ matrix.arch }}.flatpak"
+      - uses: actions/upload-artifact@v4
         with:
-          bundle: Outplayer-${{ matrix.arch }}.flatpak
-          manifest-path: packaging/flatpak/io.github.outplayer.Outplayer.yml
-          cache-key: flatpak-builder-${{ matrix.arch }}-${{ hashFiles('Cargo.lock', 'packaging/flatpak/io.github.outplayer.Outplayer.yml') }}
-          upload-artifact: true
+          name: flatpak-${{ matrix.arch }}
+          path: Outplayer-*-${{ matrix.arch }}.flatpak
 
   release:
     needs: [build, flatpak]
@@ -68,11 +113,14 @@ jobs:
           path: artifacts
       - name: Collect artifacts and checksums
         run: |
-          version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
+          version="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)"
+          tag="${{ github.event.inputs.tag || github.ref_name }}"
           echo "VERSION=$version" >> "$GITHUB_ENV"
+          echo "RELEASE_TAG=$tag" >> "$GITHUB_ENV"
           mkdir -p release-dist
           find artifacts -type f ! -name SHA256SUMS -exec cp {} release-dist/ \;
           (cd release-dist && sha256sum * > SHA256SUMS)
+          ls -lh release-dist/
       - name: Extract release notes from CHANGELOG.md
         run: |
           awk -v version="$VERSION" '
@@ -85,7 +133,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" release-dist/* \
-            --title "Outplayer $VERSION" \
-            --notes-file notes.md \
-            --verify-tag
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release edit "$RELEASE_TAG" --title "Outplayer $VERSION" --notes-file notes.md
+            gh release upload "$RELEASE_TAG" release-dist/* --clobber
+          else
+            gh release create "$RELEASE_TAG" release-dist/* \
+              --title "Outplayer $VERSION" \
+              --notes-file notes.md \
+              --verify-tag
+          fi

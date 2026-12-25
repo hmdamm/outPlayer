@@ -14,7 +14,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-2f81f7?style=flat-square&labelColor=111111" alt="License: GPL-3.0-or-later"></a>
   <img src="https://img.shields.io/badge/rust-edition%202024-e07a3f?style=flat-square&labelColor=111111" alt="Rust edition 2024">
   <img src="https://img.shields.io/badge/toolkit-GTK%204%20%2B%20OpenGL-3fb950?style=flat-square&labelColor=111111" alt="GTK 4 and OpenGL">
-  <img src="https://img.shields.io/badge/platform-Wayland%20%26%20X11-a3a3a3?style=flat-square&labelColor=111111" alt="Wayland and X11">
+  <img src="https://img.shields.io/badge/platform-All%20Linux%20Distros%20(x86__64%20%26%20ARM64)-a3a3a3?style=flat-square&labelColor=111111" alt="All Linux Distributions">
   <a href="https://github.com/hmdamm/outPlayer/actions/workflows/ci.yml"><img src="https://github.com/hmdamm/outPlayer/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
 </p>
 
@@ -30,14 +30,12 @@
 
 ---
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/modern-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="docs/images/modern-light.png">
-  <img src="docs/images/modern-dark.png" alt="Outplayer Modern Black & White Glassmorphism interface">
-</picture>
+<p align="center">
+  <img src="docs/images/classic-main.png" alt="Outplayer — Classic PotPlayer Interface with docked playlist and subtitles">
+</p>
 
 <p align="center">
-  <sub><em>Adapts automatically to your GitHub theme — showing a dark scene in dark mode and a bright daylight frame in light mode.</em></sub>
+  <sub><em>Outplayer Classic PotPlayer interface — compact dark chrome, crisp antialiased window controls, yellow seek bar, and docked playlist.</em></sub>
 </p>
 
 Outplayer combines the speed and reliability of **[libmpv](https://mpv.io)** with a lightweight native **Rust + GTK 4 + OpenGL** shell. It ships with two distinct, instantly switchable interfaces: the familiar compact **Classic PotPlayer Style** and a refined **Modern Black &amp; White Glassmorphism Style** engineered to stay razor-sharp over both dark cinema scenes and bright daylight frames.
@@ -48,23 +46,23 @@ Outplayer combines the speed and reliability of **[libmpv](https://mpv.io)** wit
 
 <table>
   <tr>
-    <th width="50%">Modern Glassmorphism — Dark Scene</th>
-    <th width="50%">Modern Glassmorphism — Light Scene</th>
-  </tr>
-  <tr>
-    <td><img src="docs/images/modern-dark.png" alt="Modern Glassmorphism on a dark video scene"></td>
-    <td><img src="docs/images/modern-light.png" alt="Modern Glassmorphism on a bright daylight video scene"></td>
-  </tr>
-  <tr>
-    <th>Classic PotPlayer Style &amp; Minimal Context Menu</th>
-    <th>First-Launch Style Selector</th>
+    <th width="50%">Classic Minimal Right-Click Menu</th>
+    <th width="50%">First-Launch Style Selector</th>
   </tr>
   <tr>
     <td><img src="docs/images/classic-dark.png" alt="Classic PotPlayer interface with minimal right-click context menu"></td>
     <td><img src="docs/images/welcome-picker.png" alt="First-launch interface style chooser dialog"></td>
   </tr>
   <tr>
-    <th>Translucent Glass Playlist Drawer</th>
+    <th>Modern Glassmorphism — Dark Scene</th>
+    <th>Modern Glassmorphism — Light Scene</th>
+  </tr>
+  <tr>
+    <td><img src="docs/images/modern-dark.png" alt="Modern Glassmorphism on a dark video scene"></td>
+    <td><img src="docs/images/modern-light.png" alt="Modern Glassmorphism on a bright daylight video scene"></td>
+  </tr>
+  <tr>
+    <th>Modern Translucent Playlist</th>
     <th>Compact Preferences &amp; Live Style Switcher</th>
   </tr>
   <tr>
@@ -106,25 +104,48 @@ Outplayer combines the speed and reliability of **[libmpv](https://mpv.io)** wit
 
 ## Installation
 
-### Prebuilt Packages
+All prebuilt binaries (`x86_64` &amp; `aarch64`) and checksums are published on **[GitHub Releases](https://github.com/hmdamm/outPlayer/releases/latest)**.
 
-Download the latest packages and checksums from **[GitHub Releases](https://github.com/hmdamm/outPlayer/releases/latest)**:
+### Universal Packages (Every Linux Distribution)
 
-| Format | Install command |
+#### AppImage (`x86_64` &amp; `aarch64`)
+Runs directly on virtually any Linux distribution without installing dependencies (includes `.zsync` for delta updates):
+
+```sh
+chmod +x Outplayer-1.0.0-x86_64.AppImage
+./Outplayer-1.0.0-x86_64.AppImage
+```
+
+#### Flatpak (`x86_64` &amp; `aarch64`)
+Single-file sandboxed bundle — ideal for immutable and standard distros (Fedora Silverblue, Bazzite, SteamOS, Ubuntu, Mint, Arch, openSUSE, NixOS, Debian):
+
+```sh
+flatpak install --user ./Outplayer-1.0.0-x86_64.flatpak
+flatpak run io.github.outplayer.Outplayer
+```
+
+*(Replace `x86_64` with `aarch64` on ARM64 machines.)*
+
+### Native Packages by Distribution
+
+| Distribution | Package / Command |
 |---|---|
-| **Fedora / RHEL (`.rpm`)** | `sudo dnf install ./outplayer-1.0.0-1.x86_64.rpm` |
-| **Debian / Ubuntu (`.deb`)** | `sudo apt install ./outplayer_1.0.0-1_amd64.deb` |
+| **Debian / Ubuntu / Linux Mint / Pop!_OS / Zorin / Elementary** | `sudo apt install ./outplayer_1.0.0-1_amd64.deb` *(or `_arm64.deb`)* |
+| **Fedora / Nobara / RHEL / CentOS Stream / AlmaLinux / Rocky Linux** | `sudo dnf install ./outplayer-1.0.0-1.x86_64.rpm` *(or `.aarch64.rpm`)* |
+| **Arch Linux / Manjaro / EndeavourOS / CachyOS** | Download `PKGBUILD-bin` (prebuilt) or `PKGBUILD` (from source) and run `makepkg -si` |
+| **NixOS / Nix** | `nix run github:hmdamm/outPlayer?dir=packaging/nix` |
 | **Generic Linux (`.tar.zst`)** | `tar -xf outplayer-1.0.0-x86_64-linux.tar.zst && cd outplayer-1.0.0-x86_64-linux && ./install.sh` |
+| **openSUSE / Alpine / Void / Gentoo** | Use **AppImage** or **Flatpak** above, or build from the recipes in [`packaging/`](packaging/) |
 
-Verify downloads before installing:
+*(Pass `--system` to `install.sh` for a `/usr/local` install, or `--remove` to uninstall.)*
+
+### Verify Checksums
 
 ```sh
 sha256sum -c SHA256SUMS --ignore-missing
 ```
 
-*(Pass `--system` to `install.sh` for a `/usr/local` install, or `--remove` to uninstall.)*
-
-### Runtime Dependencies
+### Runtime Dependencies (Tarball / Source Builds)
 
 | Distribution | Command |
 |---|---|
@@ -136,7 +157,7 @@ sha256sum -c SHA256SUMS --ignore-missing
 
 Optional: `ffmpeg` (for playlist duration probing) and `yt-dlp` (for streaming online video URLs).
 
-Additional packaging recipes live under [`packaging/`](packaging/) (Flatpak, AppImage, Arch `PKGBUILD` / `PKGBUILD-bin`, Nix flake, Alpine `APKBUILD`, Void `template`, openSUSE/RPM specs, and Gentoo ebuild).
+Native packaging recipes are maintained under [`packaging/`](packaging/) for Flatpak, AppImage, Arch (`PKGBUILD` / `PKGBUILD-bin`), Nix (`flake.nix`), Alpine (`APKBUILD`), Void (`template`), openSUSE/RPM specs, and Gentoo (`.ebuild`).
 
 ---
 

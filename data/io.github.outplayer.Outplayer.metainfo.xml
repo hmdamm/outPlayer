@@ -35,16 +35,20 @@
 
   <screenshots>
     <screenshot type="default">
+      <caption>Classic PotPlayer interface with docked playlist and subtitles</caption>
+      <image>https://raw.githubusercontent.com/hmdamm/outPlayer/main/docs/images/classic-main.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Classic PotPlayer interface with minimal right-click context menu</caption>
+      <image>https://raw.githubusercontent.com/hmdamm/outPlayer/main/docs/images/classic-dark.png</image>
+    </screenshot>
+    <screenshot>
       <caption>Modern Black &amp; White Glassmorphism interface playing a dark scene with subtitles</caption>
       <image>https://raw.githubusercontent.com/hmdamm/outPlayer/main/docs/images/modern-dark.png</image>
     </screenshot>
     <screenshot>
       <caption>Modern Glassmorphism maintaining crisp contrast over bright daylight video frames</caption>
       <image>https://raw.githubusercontent.com/hmdamm/outPlayer/main/docs/images/modern-light.png</image>
-    </screenshot>
-    <screenshot>
-      <caption>Classic PotPlayer interface with crisp window controls and minimal right-click menu</caption>
-      <image>https://raw.githubusercontent.com/hmdamm/outPlayer/main/docs/images/classic-dark.png</image>
     </screenshot>
   </screenshots>
 

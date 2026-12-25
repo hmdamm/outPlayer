@@ -100,9 +100,21 @@ jobs:
             runner: ubuntu-24.04-arm
     steps:
       - uses: actions/checkout@v4
-      - uses: flatpak/flatpak-github-actions/flatpak-builder@v6
+      - name: Install Flatpak builder
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends flatpak flatpak-builder ca-certificates
+          flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+      - name: Build Flatpak bundle
+        run: |
+          VERSION="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)"
+          flatpak-builder --user --force-clean --disable-rofiles-fuse \
+            --install-deps-from=flathub --repo=repo \
+            flatpak-build packaging/flatpak/io.github.outplayer.Outplayer.yml
+          flatpak build-bundle repo "Outplayer-${VERSION}-${{ matrix.arch }}.flatpak" \
+            io.github.outplayer.Outplayer \
+            --runtime-repo=https://flathub.org/repo/flathub.flatpakrepo
+      - uses: actions/upload-artifact@v4
         with:
-          bundle: Outplayer-${{ matrix.arch }}.flatpak
-          manifest-path: packaging/flatpak/io.github.outplayer.Outplayer.yml
-          cache-key: flatpak-builder-${{ matrix.arch }}-${{ hashFiles('Cargo.lock', 'packaging/flatpak/io.github.outplayer.Outplayer.yml') }}
-          upload-artifact: true
+          name: flatpak-${{ matrix.arch }}
+          path: Outplayer-*-${{ matrix.arch }}.flatpak
