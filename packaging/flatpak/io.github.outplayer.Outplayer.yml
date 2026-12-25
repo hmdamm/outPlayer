@@ -1,0 +1,88 @@
+id: io.github.outplayer.Outplayer
+runtime: org.gnome.Platform
+runtime-version: '50'
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: outplayer
+finish-args:
+  # Display & GPU
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --share=ipc
+  - --device=dri
+  # Audio & network (streaming URLs / yt-dlp)
+  - --socket=pulseaudio
+  - --share=network
+  # Needed for subtitle auto-load beside videos and similar-file queuing in the same folder
+  - --filesystem=host:ro
+  # Optional screen-saver inhibition fallback for older desktops
+  - --talk-name=org.freedesktop.ScreenSaver
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin
+  env:
+    CARGO_HOME: /run/build/outplayer/cargo
+modules:
+  - name: libass
+    config-opts:
+      - --disable-static
+      - --enable-shared
+    sources:
+      - type: archive
+        url: https://github.com/libass/libass/releases/download/0.17.5/libass-0.17.5.tar.xz
+        sha256: 2dca25c0e0c837ddf00b52011b3f82cac1e4ddd3ad018227806b0c2288864acc
+
+  - name: libplacebo
+    buildsystem: meson
+    config-opts:
+      - -Dopengl=enabled
+      - -Dvulkan=disabled
+      - -Dshaderc=disabled
+      - -Dd3d11=disabled
+      - -Dlcms=disabled
+      - -Ddemos=false
+      - -Dtests=false
+    sources:
+      - type: git
+        url: https://code.videolan.org/videolan/libplacebo.git
+        tag: v7.387.0
+
+  - name: mpv
+    buildsystem: meson
+    config-opts:
+      - -Dlibmpv=true
+      - -Dcplayer=false
+      - -Dbuild-date=false
+      - -Dlua=disabled
+      - -Djavascript=disabled
+      - -Dmanpage-build=disabled
+      - -Dgl=enabled
+      - -Degl=enabled
+      - -Dwayland=enabled
+      - -Dx11=disabled
+      - -Dvaapi=enabled
+      - -Dpipewire=enabled
+      - -Dpulse=enabled
+    sources:
+      - type: archive
+        url: https://github.com/mpv-player/mpv/archive/refs/tags/v0.41.0.tar.gz
+        sha256: ee21092a5ee427353392360929dc64645c54479aefdb5babc5cfbb5fad626209
+
+  - name: outplayer
+    buildsystem: simple
+    build-commands:
+      - cargo --offline build --release --verbose
+      - install -Dm755 target/release/outplayer /app/bin/outplayer
+      - install -Dm644 data/io.github.outplayer.Outplayer.desktop /app/share/applications/io.github.outplayer.Outplayer.desktop
+      - install -Dm644 data/io.github.outplayer.Outplayer.metainfo.xml /app/share/metainfo/io.github.outplayer.Outplayer.metainfo.xml
+      - install -Dm644 data/outplayer.1 /app/share/man/man1/outplayer.1
+      - install -Dm644 data/icons/hicolor/scalable/apps/io.github.outplayer.Outplayer.svg /app/share/icons/hicolor/scalable/apps/io.github.outplayer.Outplayer.svg
+      - |
+        for sz in 16 24 32 48 64 128 256 512; do
+          install -Dm644 "data/icons/hicolor/${sz}x${sz}/apps/io.github.outplayer.Outplayer.png" \
+            "/app/share/icons/hicolor/${sz}x${sz}/apps/io.github.outplayer.Outplayer.png"
+        done
+    sources:
+      - type: dir
+        path: ../..
+      - cargo-sources.json

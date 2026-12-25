@@ -1,0 +1,26 @@
+# Template file for 'outplayer'
+pkgname=outplayer
+version=1.0.0
+revision=1
+build_style=cargo
+hostmakedepends="pkg-config"
+makedepends="gtk4-devel mpv-devel cairo-devel pango-devel libX11-devel libxcb-devel libxkbcommon-devel wayland-devel"
+depends="gtk4 libmpv"
+short_desc="PotPlayer-style native Rust media player built on GTK 4 and libmpv"
+maintainer="Outplayer Contributors <263819715+hmdamm@users.noreply.github.com>"
+license="GPL-3.0-or-later"
+homepage="https://github.com/hmdamm/outPlayer"
+distfiles="https://github.com/hmdamm/outPlayer/archive/refs/tags/v${version}.tar.gz"
+checksum=0000000000000000000000000000000000000000000000000000000000000000
+
+post_install() {
+	local appid="io.github.outplayer.Outplayer"
+	vinstall data/${appid}.desktop 644 usr/share/applications
+	vinstall data/${appid}.metainfo.xml 644 usr/share/metainfo
+	vman data/outplayer.1
+	vinstall data/icons/hicolor/scalable/apps/${appid}.svg 644 usr/share/icons/hicolor/scalable/apps
+	for sz in 16 24 32 48 64 128 256 512; do
+		vinstall data/icons/hicolor/${sz}x${sz}/apps/${appid}.png 644 usr/share/icons/hicolor/${sz}x${sz}/apps
+	done
+	vlicense LICENSE
+}

@@ -1,0 +1,95 @@
+[package]
+name = "outplayer"
+version = "1.0.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+description = "PotPlayer-style native Rust media player for Linux, built on GTK 4, OpenGL and libmpv"
+repository = "https://github.com/hmdamm/outPlayer"
+keywords = ["video", "media-player", "mpv", "libmpv", "gtk4", "linux", "wayland", "subtitles"]
+categories = ["multimedia::video", "multimedia::audio"]
+
+[features]
+default = ["x11"]
+x11 = ["dep:gdk4-x11", "dep:x11rb"]
+e2e = []
+
+[dependencies]
+gtk4 = { version = "0.11", features = ["v4_10"] }
+gdk4 = { version = "0.11", features = ["v4_10"] }
+gdk4-wayland = "0.11"
+gdk4-x11 = { version = "0.11", optional = true }
+glib = "0.22"
+glib-unix = "0.22"
+gio = "0.22"
+cairo-rs = "0.22"
+pango = "0.22"
+pangocairo = "0.22"
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+indexmap = { version = "2", features = ["serde"] }
+libloading = "0.8"
+libc = "0.2"
+async-channel = "2"
+log = "0.4"
+x11rb = { version = "0.14", optional = true }
+tempfile = "3"
+percent-encoding = "2"
+fastrand = "2"
+
+[dev-dependencies]
+image = "0.25"
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+opt-level = 3
+strip = true
+panic = "abort"
+
+[package.metadata.deb]
+maintainer = "Outplayer Maintainers <263819715+hmdamm@users.noreply.github.com>"
+copyright = "2026, Ali Milani and Outplayer Contributors"
+license-file = ["LICENSE", "0"]
+depends = "libgtk-4-1 (>= 4.10), libmpv2 (>= 0.35), libc6"
+recommends = "ffmpeg, yt-dlp"
+section = "video"
+priority = "optional"
+assets = [
+  ["target/release/outplayer", "usr/bin/", "755"],
+  ["data/io.github.outplayer.Outplayer.desktop", "usr/share/applications/", "644"],
+  ["data/io.github.outplayer.Outplayer.metainfo.xml", "usr/share/metainfo/", "644"],
+  ["data/outplayer.1", "usr/share/man/man1/", "644"],
+  ["data/icons/hicolor/scalable/apps/io.github.outplayer.Outplayer.svg", "usr/share/icons/hicolor/scalable/apps/", "644"],
+  ["data/icons/hicolor/16x16/apps/io.github.outplayer.Outplayer.png", "usr/share/icons/hicolor/16x16/apps/", "644"],
+  ["data/icons/hicolor/24x24/apps/io.github.outplayer.Outplayer.png", "usr/share/icons/hicolor/24x24/apps/", "644"],
+  ["data/icons/hicolor/32x32/apps/io.github.outplayer.Outplayer.png", "usr/share/icons/hicolor/32x32/apps/", "644"],
+  ["data/icons/hicolor/48x48/apps/io.github.outplayer.Outplayer.png", "usr/share/icons/hicolor/48x48/apps/", "644"],
+  ["data/icons/hicolor/64x64/apps/io.github.outplayer.Outplayer.png", "usr/share/icons/hicolor/64x64/apps/", "644"],
+  ["data/icons/hicolor/128x128/apps/io.github.outplayer.Outplayer.png", "usr/share/icons/hicolor/128x128/apps/", "644"],
+  ["data/icons/hicolor/256x256/apps/io.github.outplayer.Outplayer.png", "usr/share/icons/hicolor/256x256/apps/", "644"],
+  ["data/icons/hicolor/512x512/apps/io.github.outplayer.Outplayer.png", "usr/share/icons/hicolor/512x512/apps/", "644"],
+  ["README.md", "usr/share/doc/outplayer/", "644"],
+  ["AUTHORS", "usr/share/doc/outplayer/", "644"],
+]
+
+[package.metadata.generate-rpm]
+summary = "PotPlayer-style native Rust media player built on GTK 4, OpenGL and libmpv"
+assets = [
+  { source = "target/release/outplayer", dest = "/usr/bin/outplayer", mode = "755" },
+  { source = "data/io.github.outplayer.Outplayer.desktop", dest = "/usr/share/applications/io.github.outplayer.Outplayer.desktop", mode = "644" },
+  { source = "data/io.github.outplayer.Outplayer.metainfo.xml", dest = "/usr/share/metainfo/io.github.outplayer.Outplayer.metainfo.xml", mode = "644" },
+  { source = "data/outplayer.1", dest = "/usr/share/man/man1/outplayer.1", mode = "644" },
+  { source = "data/icons/hicolor/scalable/apps/io.github.outplayer.Outplayer.svg", dest = "/usr/share/icons/hicolor/scalable/apps/io.github.outplayer.Outplayer.svg", mode = "644" },
+  { source = "data/icons/hicolor/16x16/apps/io.github.outplayer.Outplayer.png", dest = "/usr/share/icons/hicolor/16x16/apps/io.github.outplayer.Outplayer.png", mode = "644" },
+  { source = "data/icons/hicolor/24x24/apps/io.github.outplayer.Outplayer.png", dest = "/usr/share/icons/hicolor/24x24/apps/io.github.outplayer.Outplayer.png", mode = "644" },
+  { source = "data/icons/hicolor/32x32/apps/io.github.outplayer.Outplayer.png", dest = "/usr/share/icons/hicolor/32x32/apps/io.github.outplayer.Outplayer.png", mode = "644" },
+  { source = "data/icons/hicolor/48x48/apps/io.github.outplayer.Outplayer.png", dest = "/usr/share/icons/hicolor/48x48/apps/io.github.outplayer.Outplayer.png", mode = "644" },
+  { source = "data/icons/hicolor/64x64/apps/io.github.outplayer.Outplayer.png", dest = "/usr/share/icons/hicolor/64x64/apps/io.github.outplayer.Outplayer.png", mode = "644" },
+  { source = "data/icons/hicolor/128x128/apps/io.github.outplayer.Outplayer.png", dest = "/usr/share/icons/hicolor/128x128/apps/io.github.outplayer.Outplayer.png", mode = "644" },
+  { source = "data/icons/hicolor/256x256/apps/io.github.outplayer.Outplayer.png", dest = "/usr/share/icons/hicolor/256x256/apps/io.github.outplayer.Outplayer.png", mode = "644" },
+  { source = "data/icons/hicolor/512x512/apps/io.github.outplayer.Outplayer.png", dest = "/usr/share/icons/hicolor/512x512/apps/io.github.outplayer.Outplayer.png", mode = "644" },
+]
+[package.metadata.generate-rpm.requires]
+gtk4 = ">= 4.10"
+mpv-libs = ">= 0.35"

@@ -1,0 +1,720 @@
+/* Outplayer GTK 4 stylesheet matching the original dark Fusion palette and QSS rules. */
+
+* {
+  font-family: "Segoe UI", "Noto Sans", "Ubuntu Sans", "Ubuntu", "IRANSansX Medium", "DejaVu Sans", sans-serif;
+  font-size: 13px;
+}
+
+window,
+dialog {
+  background-color: #2b2b2b;
+  color: #e4e4e4;
+}
+
+window.outplayer-main {
+  background-color: #000000;
+}
+
+tooltip,
+tooltip.background {
+  background-color: #2b2b2b;
+  color: #e4e4e4;
+  border: 1px solid #000000;
+  border-radius: 0px;
+  padding: 3px 6px;
+}
+
+/* Menus (PopoverMenu matching minimal QMenu — outer popover & arrow always transparent) */
+popover,
+popover.menu,
+popover.background,
+popover.menu.background,
+popover.menu.background:backdrop,
+popover.menu.background.outplayer-menu,
+popover.menu.background popover.menu.background {
+  background-color: transparent;
+  background-image: none;
+  border: none;
+  border-width: 0px;
+  border-radius: 0px;
+  box-shadow: none;
+  outline: none;
+  padding: 0px;
+  margin: 0px;
+}
+
+popover > arrow,
+popover.menu > arrow,
+popover.background > arrow,
+popover.menu.background > arrow {
+  background-color: transparent;
+  background-image: none;
+  border: none;
+  box-shadow: none;
+  min-width: 0px;
+  min-height: 0px;
+  padding: 0px;
+  margin: 0px;
+}
+
+popover.menu.background > contents,
+popover.menu.background.outplayer-menu > contents,
+popover.menu > contents,
+popover.background > contents {
+  background-color: #2b2b2b;
+  background-image: none;
+  color: #e4e4e4;
+  border: 1px solid #000000;
+  border-radius: 0px;
+  padding: 2px 0px;
+  margin: 0px;
+  box-shadow: none;
+  outline: none;
+}
+
+popover.menu.background > contents box,
+popover.menu.background > contents stack,
+popover.menu.background > contents scrolledwindow,
+popover.menu.background > contents viewport {
+  padding: 0px;
+  margin: 0px;
+  border: none;
+  box-shadow: none;
+  background-color: transparent;
+  background-image: none;
+}
+
+popover.menu scrollbar,
+popover.menu scrollbar trough,
+popover.menu scrollbar slider {
+  min-width: 0px;
+  min-height: 0px;
+  padding: 0px;
+  margin: 0px;
+  border: none;
+}
+
+popover.menu modelbutton {
+  color: #e4e4e4;
+  padding: 2px 14px 2px 10px;
+  margin: 0px;
+  min-height: 18px;
+  border-radius: 0px;
+  background-color: transparent;
+  font-size: 12px;
+}
+
+popover.menu modelbutton:hover,
+popover.menu modelbutton:focus {
+  background-color: #454545;
+  color: #ffffff;
+}
+
+popover.menu modelbutton:disabled {
+  color: #6c6c6c;
+}
+
+popover.menu modelbutton accelerator {
+  color: #9a9a9a;
+  margin-left: 16px;
+  font-size: 11px;
+}
+
+popover.menu separator {
+  min-height: 1px;
+  background-color: #3d3d3d;
+  margin: 2px 0px;
+}
+
+popover.menu check,
+popover.menu radio {
+  min-width: 12px;
+  min-height: 12px;
+  margin-right: 8px;
+  background-color: #1f1f1f;
+  border: 1px solid #6c6c6c;
+  color: #fae100;
+}
+
+popover.menu radio {
+  border-radius: 999px;
+}
+
+popover.menu check:checked,
+popover.menu radio:checked {
+  background-color: #fae100;
+  border-color: #fae100;
+  color: #111111;
+}
+
+/* Notebook / Tabs */
+notebook {
+  background-color: transparent;
+}
+
+notebook > header {
+  background-color: #2b2b2b;
+  border: none;
+  padding: 0px;
+  margin: 0px;
+}
+
+notebook > header > tabs {
+  margin: 0px;
+  padding: 0px;
+}
+
+notebook > header > tabs > tab {
+  background-color: #232323;
+  color: #a8a8a8;
+  padding: 4px 12px;
+  min-height: 0px;
+  min-width: 0px;
+  border: 1px solid #111111;
+  border-bottom: none;
+  border-radius: 0px;
+  margin-right: 1px;
+  box-shadow: none;
+  font-size: 12px;
+}
+
+notebook > header > tabs > tab:checked {
+  background-color: #2b2b2b;
+  color: #ffffff;
+}
+
+notebook > stack {
+  background-color: #2b2b2b;
+  border: 1px solid #111111;
+  padding: 0px;
+}
+
+window.outplayer-dialog label {
+  font-size: 12px;
+}
+
+/* Buttons */
+button {
+  background-image: none;
+  background-color: #3a3a3a;
+  color: #e4e4e4;
+  border: 1px solid #111111;
+  border-radius: 0px;
+  padding: 3px 12px;
+  min-width: 52px;
+  min-height: 22px;
+  box-shadow: none;
+  font-size: 12px;
+}
+
+button:hover {
+  background-color: #474747;
+}
+
+button:active {
+  background-color: #2a2a2a;
+}
+
+button:disabled {
+  color: #6c6c6c;
+  background-color: #303030;
+}
+
+button.suggested-action,
+button.default-btn {
+  border: 1px solid #8a7c00;
+}
+
+/* Text inputs, SpinButtons, DropDowns, TextViews */
+entry,
+spinbutton,
+textview {
+  background-color: #1f1f1f;
+  color: #e4e4e4;
+  border: 1px solid #111111;
+  border-radius: 0px;
+  padding: 2px 5px;
+  min-height: 22px;
+  font-size: 12px;
+  caret-color: #e4e4e4;
+  box-shadow: none;
+  outline: none;
+}
+
+textview > text {
+  background-color: #1f1f1f;
+  color: #e4e4e4;
+  border: none;
+  padding: 2px 4px;
+  caret-color: #e4e4e4;
+}
+
+entry:focus,
+entry:focus-within,
+spinbutton:focus-within,
+textview:focus {
+  border-color: #8a7c00;
+  box-shadow: none;
+  outline: none;
+}
+
+spinbutton > text {
+  background-color: transparent;
+  border: none;
+  padding: 0px 3px;
+  min-height: 18px;
+}
+
+spinbutton > button {
+  min-width: 18px;
+  min-height: 18px;
+  padding: 1px 4px;
+  border-left: 1px solid #111111;
+  border-top: none;
+  border-bottom: none;
+  border-right: none;
+}
+
+entry selection,
+textview text selection {
+  background-color: #5a5a5a;
+  color: #ffffff;
+}
+
+dropdown > button {
+  background-color: #1f1f1f;
+  color: #e4e4e4;
+  border: 1px solid #111111;
+  border-radius: 0px;
+  padding: 2px 8px;
+  min-height: 22px;
+  font-size: 12px;
+}
+
+fontbutton > button,
+button.font {
+  padding: 2px 8px;
+  min-height: 22px;
+  font-size: 12px;
+}
+
+dropdown > popover > contents {
+  background-color: #2b2b2b;
+  color: #e4e4e4;
+  border: 1px solid #000000;
+  border-radius: 0px;
+  padding: 2px 0px;
+  box-shadow: none;
+}
+
+dropdown listview > row:selected {
+  background-color: #454545;
+  color: #ffffff;
+}
+
+/* Scales / Sliders */
+scale trough {
+  background-color: #000000;
+  border: none;
+  border-radius: 0px;
+  margin: 0px;
+  min-height: 2px;
+  min-width: 2px;
+}
+
+scale.horizontal trough {
+  min-height: 2px;
+}
+
+scale.vertical trough {
+  min-width: 2px;
+}
+
+scale highlight {
+  background-color: #fae100;
+  border: none;
+  border-radius: 0px;
+  margin: 0px;
+}
+
+scale slider {
+  background-image: none;
+  background-color: #f0f0f0;
+  border: none;
+  border-radius: 5px;
+  min-width: 10px;
+  min-height: 10px;
+  margin: -4px;
+  box-shadow: none;
+}
+
+scale slider:hover {
+  background-color: #ffffff;
+}
+
+/* Checkboxes */
+checkbutton {
+  min-height: 20px;
+  padding: 0px;
+}
+
+checkbutton check {
+  background-image: none;
+  background-color: #1f1f1f;
+  border: 1px solid #5a5a5a;
+  border-radius: 2px;
+  min-width: 14px;
+  min-height: 14px;
+}
+
+checkbutton check:checked {
+  background-color: #fae100;
+  border-color: #fae100;
+  color: #111111;
+}
+
+label.dim-hint {
+  color: #8c8c8c;
+}
+
+label.eq-freq {
+  color: #9a9a9a;
+  font-size: 11px;
+}
+
+textview.mono,
+textview.mono > text {
+  font-family: "DejaVu Sans Mono", "Noto Sans Mono", "Ubuntu Mono", monospace;
+  font-size: 12px;
+}
+
+/* Scrollbars */
+scrollbar {
+  background-color: #191919;
+  border: none;
+}
+
+scrollbar.vertical trough {
+  min-width: 10px;
+  background-color: #191919;
+}
+
+scrollbar.vertical slider {
+  background-color: #4a4a4a;
+  border-radius: 0px;
+  min-width: 10px;
+  min-height: 24px;
+  margin: 0px;
+}
+
+scrollbar.vertical slider:hover {
+  background-color: #606060;
+}
+
+scrollbar.horizontal trough {
+  min-height: 10px;
+  background-color: #191919;
+}
+
+scrollbar.horizontal slider {
+  background-color: #4a4a4a;
+  border-radius: 0px;
+  min-height: 10px;
+  min-width: 24px;
+  margin: 0px;
+}
+
+/* Playlist ListView */
+listview.outplayer-playlist {
+  background-color: #191919;
+  color: #c5c5c5;
+  border: none;
+  outline: none;
+}
+
+listview.outplayer-playlist > row {
+  background-color: transparent;
+  padding: 0px;
+  margin: 0px;
+}
+
+listview.outplayer-playlist > row:selected {
+  background-color: #3a3a3a;
+}
+
+listview.outplayer-playlist > row:hover {
+  background-color: #2c2c2c;
+}
+
+listview.outplayer-playlist > row:selected:hover {
+  background-color: #3a3a3a;
+}
+
+/* =========================================================================
+ * Modern iOS/macOS (Infuse-for-Mac) Glassmorphism theme overrides
+ * ========================================================================= */
+
+window.outplayer-modern,
+window.outplayer-modern *,
+popover.menu.outplayer-modern,
+popover.menu.outplayer-modern *,
+window.outplayer-welcome,
+window.outplayer-welcome * {
+  font-family: "SF Pro Display", "SF Pro Text", "Red Hat Text", "Red Hat Display", "Cantarell", "IRANSansX Medium", sans-serif;
+}
+
+window.outplayer-modern textview.mono,
+window.outplayer-modern textview.mono > text {
+  font-family: "SF Mono", "Adwaita Mono", "DejaVu Sans Mono", monospace;
+}
+
+popover.menu.background.outplayer-modern > contents,
+popover.menu.background.outplayer-modern popover.menu.background > contents,
+popover.menu.outplayer-modern > contents,
+popover.background.outplayer-modern > contents {
+  background-color: rgba(10, 10, 10, 0.90);
+  background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.01) 42%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 12px;
+  padding: 5px 4px;
+  margin: 0px;
+  box-shadow: none;
+}
+
+popover.menu.outplayer-modern modelbutton {
+  color: rgba(255, 255, 255, 0.94);
+  padding: 5px 14px 5px 12px;
+  border-radius: 7px;
+  min-height: 20px;
+  font-size: 12.5px;
+}
+
+popover.menu.outplayer-modern modelbutton:hover,
+popover.menu.outplayer-modern modelbutton:focus {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+popover.menu.outplayer-modern modelbutton accelerator {
+  color: rgba(255, 255, 255, 0.56);
+}
+
+popover.menu.outplayer-modern separator {
+  background-color: rgba(255, 255, 255, 0.14);
+  margin: 4px 8px;
+}
+
+popover.menu.outplayer-modern check:checked,
+popover.menu.outplayer-modern radio:checked {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: #000000;
+}
+
+/* Modern translucent monochrome glass playlist */
+listview.outplayer-playlist.modern-glass {
+  background-color: transparent;
+  color: rgba(255, 255, 255, 0.90);
+}
+
+listview.outplayer-playlist.modern-glass > row {
+  border-radius: 8px;
+  margin: 1px 6px;
+}
+
+listview.outplayer-playlist.modern-glass > row:hover {
+  background-color: rgba(255, 255, 255, 0.10);
+}
+
+listview.outplayer-playlist.modern-glass > row:selected,
+listview.outplayer-playlist.modern-glass > row:selected:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+scrolledwindow.modern-glass-scroll scrollbar {
+  background-color: transparent;
+}
+
+scrolledwindow.modern-glass-scroll scrollbar.vertical trough {
+  background-color: transparent;
+  min-width: 7px;
+}
+
+scrolledwindow.modern-glass-scroll scrollbar.vertical slider {
+  background-color: rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  min-width: 5px;
+  margin: 2px 1px;
+}
+
+scrolledwindow.modern-glass-scroll scrollbar.vertical slider:hover {
+  background-color: rgba(255, 255, 255, 0.52);
+}
+
+/* Modern dialogs (strict monochrome Black & White) */
+window.outplayer-dialog.outplayer-modern,
+window.outplayer-welcome {
+  background-color: #0e0e0e;
+  color: #ffffff;
+}
+
+window.outplayer-dialog.outplayer-modern notebook > header {
+  background-color: #0e0e0e;
+}
+
+window.outplayer-dialog.outplayer-modern notebook > header > tabs > tab {
+  background-color: transparent;
+  color: rgba(255, 255, 255, 0.60);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  margin: 0px 3px 4px 0px;
+  padding: 5px 13px;
+}
+
+window.outplayer-dialog.outplayer-modern notebook > header > tabs > tab:checked {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.20);
+}
+
+window.outplayer-dialog.outplayer-modern notebook > stack {
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+}
+
+window.outplayer-dialog.outplayer-modern button,
+window.outplayer-welcome button {
+  background-color: rgba(255, 255, 255, 0.10);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  padding: 4px 14px;
+}
+
+window.outplayer-dialog.outplayer-modern button:hover,
+window.outplayer-welcome button:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+window.outplayer-dialog.outplayer-modern button.default-btn,
+window.outplayer-welcome button.primary-btn {
+  background-color: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+  font-weight: 600;
+}
+
+window.outplayer-dialog.outplayer-modern button.default-btn:hover,
+window.outplayer-welcome button.primary-btn:hover {
+  background-color: rgba(255, 255, 255, 0.86);
+}
+
+window.outplayer-dialog.outplayer-modern entry,
+window.outplayer-dialog.outplayer-modern spinbutton,
+window.outplayer-dialog.outplayer-modern textview,
+window.outplayer-dialog.outplayer-modern dropdown > button {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 7px;
+  color: #ffffff;
+}
+
+window.outplayer-dialog.outplayer-modern entry:focus-within,
+window.outplayer-dialog.outplayer-modern spinbutton:focus-within {
+  border-color: #ffffff;
+}
+
+window.outplayer-dialog.outplayer-modern spinbutton > button {
+  background-color: transparent;
+  border: none;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0px;
+}
+
+window.outplayer-dialog.outplayer-modern checkbutton check {
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.30);
+  border-radius: 4px;
+}
+
+window.outplayer-dialog.outplayer-modern checkbutton check:checked {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: #000000;
+}
+
+window.outplayer-dialog.outplayer-modern scale highlight {
+  background-color: #ffffff;
+  border-radius: 999px;
+}
+
+window.outplayer-dialog.outplayer-modern scale trough {
+  background-color: rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+}
+
+/* Welcome UI style picker */
+.welcome-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.welcome-subtitle {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.64);
+}
+
+.style-card {
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.style-card:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.34);
+}
+
+.style-card.selected-classic {
+  background-color: rgba(250, 225, 0, 0.07);
+  border-color: #fae100;
+}
+
+.style-card.selected-modern {
+  background-color: rgba(255, 255, 255, 0.09);
+  border-color: #ffffff;
+}
+
+.style-card-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.style-card-badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.style-card.selected-classic .style-card-badge {
+  background-color: rgba(250, 225, 0, 0.2);
+  color: #fae100;
+}
+
+.style-card.selected-modern .style-card-badge {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+.style-card-desc {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.64);
+}

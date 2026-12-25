@@ -1,0 +1,14 @@
+/target
+/dist
+*.flatpak
+*.AppImage
+*.tar.zst
+*.deb
+*.rpm
+*.swp
+*~
+.DS_Store
+/flatpak-build
+/.flatpak-builder
+/repo
+/AppDir

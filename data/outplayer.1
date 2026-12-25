@@ -1,0 +1,123 @@
+.TH OUTPLAYER 1 "2026-12-25" "Outplayer 1.0.0" "User Commands"
+.SH NAME
+outplayer \- PotPlayer-style native Rust media player for Linux
+.SH SYNOPSIS
+.B outplayer
+[\fIOPTIONS\fR] [\fIFILES\fR...]
+.SH DESCRIPTION
+.B Outplayer
+is a fast, lightweight media player for Linux built with Rust, GTK 4, OpenGL, and libmpv.
+It provides a frameless dark interface, custom-drawn controls, PotPlayer-compatible keyboard
+shortcuts that keep working under non-Latin keyboard layouts, automatic subtitle loading with
+UTF-8 detection and configurable fallback encoding, a playlist panel with automatic queuing of
+similar files, a 10-band equalizer, resume positions, and native Wayland/X11 support.
+.SH OPTIONS
+.TP
+.BR \fIFILES\fR...
+Media files, folders, playlists (\fB.m3u\fR, \fB.m3u8\fR, \fB.pls\fR, \fB.cue\fR), subtitles, or URLs.
+.TP
+.B \-\-x11
+Run through X11/XWayland (enables Always on Top and window position persistence).
+.TP
+.B \-\-wayland
+Force native Wayland backend.
+.TP
+.B \-\-new
+Start a new instance instead of forwarding files to a running window.
+.TP
+.BR \-f ", " \-\-fullscreen
+Start in full screen mode.
+.TP
+.B \-\-verbose
+Print engine warnings and debug messages to stderr.
+.TP
+.BR \-h ", " \-\-help
+Print help summary and exit.
+.TP
+.BR \-V ", " \-\-version
+Print version information (\fBOutplayer 1.0.0\fR) and exit.
+.SH MOUSE CONTROLS
+On the video area: left-click toggles play/pause, double-click toggles full screen,
+dragging moves the window, scroll wheel adjusts volume, middle-click toggles full screen,
+right-click opens the context menu, and back/forward buttons switch playlist items.
+In full screen, moving the pointer to the top, bottom, or right edge reveals the title bar,
+controls, or playlist panel.
+.SH KEYBOARD SHORTCUTS
+.TP
+.B Space
+Play / Pause
+.TP
+.B Enter / F11 / Esc
+Toggle / exit full screen
+.TP
+.B Left / Right
+Seek 5 s (Ctrl: 30 s, Shift: 1 min, Ctrl+Alt: 5 min)
+.TP
+.B Up / Down / M
+Volume up / down / mute
+.TP
+.B PgUp / PgDn
+Previous / next file (Shift: previous / next chapter)
+.TP
+.B Backspace / Home
+Jump to beginning
+.TP
+.B F / D
+Next / previous frame
+.TP
+.B C / X / Z
+Speed faster / slower / normal (1.0x)
+.TP
+.B G
+Go to time dialog
+.TP
+.B [ / ] / \e
+A-B repeat start / end / clear
+.TP
+.B , / . / /
+Subtitle sync \-0.5 s / +0.5 s / reset (Shift: audio sync)
+.TP
+.B Alt+H / Alt+L / L / Alt+O
+Toggle / cycle / menu / load subtitle
+.TP
+.B A / Shift+A
+Audio stream menu / cycle audio stream
+.TP
+.B F2 / F3 / Ctrl+O / Ctrl+U / F4
+Open folder / file(s) / URL / close playback
+.TP
+.B F5 / F6 / F7 / F1 / Ctrl+F1 / Tab
+Preferences / playlist / control panel / about / media info / OSD info overlay
+.TP
+.B Ctrl+E / Ctrl+C
+Save / copy current frame (Ctrl+Alt: with subtitles)
+.TP
+.B 1 / 2 / 3 / 4
+Window size 50% / 100% / 150% / 200%
+.TP
+.B Ctrl+T
+Cycle Always on Top mode (X11 only)
+.TP
+.B Ctrl+Q / Alt+F4
+Exit Outplayer
+.SH ENVIRONMENT
+.TP
+.B OUTPLAYER_LIBMPV
+Override the path to \fBlibmpv.so.2\fR.
+.TP
+.B OUTPLAYER_LOGLEVEL
+Override the libmpv log level (default: \fBwarn\fR, or \fBv\fR with \fB\-\-verbose\fR).
+.TP
+.B OUTPLAYER_NO_GPU_WORKAROUNDS
+Set to a non-empty value (other than \fB0\fR) to disable the Mesa Intel scaler workaround.
+.SH FILES
+.TP
+.I ~/.config/outplayer/settings.json
+Persistent JSON settings file (respects \fBXDG_CONFIG_HOME\fR).
+.SH AUTHOR
+Copyright (C) Ali Milani (original implementation) and Outplayer Contributors (Rust/GTK 4 rewrite).
+Licensed under the GNU General Public License, version 3 or later.
+.SH SEE ALSO
+.BR mpv (1),
+.BR ffmpeg (1),
+.BR ffprobe (1)

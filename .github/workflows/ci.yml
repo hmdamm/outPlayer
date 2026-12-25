@@ -1,0 +1,108 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Format, Clippy, Audit, Validators
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libgtk-4-dev libmpv-dev libx11-dev libxcb1-dev libxkbcommon-dev libwayland-dev \
+            desktop-file-utils appstream
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets --all-features -- -D warnings
+      - run: cargo test --lib
+      - run: desktop-file-validate data/io.github.outplayer.Outplayer.desktop
+      - run: appstreamcli validate --pedantic --no-net data/io.github.outplayer.Outplayer.metainfo.xml
+      - name: cargo-deny & cargo-audit
+        run: |
+          cargo install --locked cargo-deny cargo-audit
+          cargo deny check
+          cargo audit
+
+  e2e:
+    name: End-to-End Tests (Xvfb)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Install test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libgtk-4-dev libmpv-dev libx11-dev libxcb1-dev libxkbcommon-dev libwayland-dev \
+            xvfb ffmpeg fonts-dejavu-core fonts-noto-core libegl1 libgl1 mesa-utils libgl1-mesa-dri
+      - name: Run E2E suite
+        env:
+          GDK_BACKEND: x11
+          LIBGL_ALWAYS_SOFTWARE: "1"
+        run: |
+          xvfb-run -a -s "-screen 0 1920x1080x24" \
+            cargo test --features e2e --test e2e -- --test-threads=1 --nocapture
+
+  build-packages:
+    name: Build packages (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-latest
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libgtk-4-dev libmpv-dev libx11-dev libxcb1-dev libxkbcommon-dev libwayland-dev zstd
+      - run: cargo install --locked cargo-deb cargo-generate-rpm
+      - run: bash scripts/build-all.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-${{ matrix.arch }}
+          path: dist/
+
+  flatpak:
+    name: Build Flatpak (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-latest
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+      - uses: flatpak/flatpak-github-actions/flatpak-builder@v6
+        with:
+          bundle: Outplayer-${{ matrix.arch }}.flatpak
+          manifest-path: packaging/flatpak/io.github.outplayer.Outplayer.yml
+          cache-key: flatpak-builder-${{ matrix.arch }}-${{ hashFiles('Cargo.lock', 'packaging/flatpak/io.github.outplayer.Outplayer.yml') }}
+          upload-artifact: true

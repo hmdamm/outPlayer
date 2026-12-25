@@ -1,0 +1,35 @@
+# Maintainer: Outplayer Contributors
+pkgname=outplayer
+pkgver=1.0.0
+pkgrel=0
+pkgdesc="PotPlayer-style native Rust media player built on GTK 4, OpenGL and libmpv"
+url="https://github.com/hmdamm/outPlayer"
+arch="x86_64 aarch64"
+license="GPL-3.0-or-later"
+depends="gtk4.0 mpv-libs"
+makedepends="cargo cargo-auditable gtk4.0-dev mpv-dev cairo-dev pango-dev libx11-dev libxcb-dev libxkbcommon-dev wayland-dev pkgconf"
+source="$pkgname-$pkgver.tar.gz::https://github.com/hmdamm/outPlayer/archive/refs/tags/v$pkgver.tar.gz"
+options="net !check"
+
+prepare() {
+	default_prepare
+	cargo fetch --target="$CTARGET" --locked
+}
+
+build() {
+	cargo auditable build --frozen --release
+}
+
+package() {
+	local appid="io.github.outplayer.Outplayer"
+	install -Dm755 target/release/outplayer "$pkgdir"/usr/bin/outplayer
+	install -Dm644 data/$appid.desktop "$pkgdir"/usr/share/applications/$appid.desktop
+	install -Dm644 data/$appid.metainfo.xml "$pkgdir"/usr/share/metainfo/$appid.metainfo.xml
+	install -Dm644 data/outplayer.1 "$pkgdir"/usr/share/man/man1/outplayer.1
+	install -Dm644 data/icons/hicolor/scalable/apps/$appid.svg \
+		"$pkgdir"/usr/share/icons/hicolor/scalable/apps/$appid.svg
+	for sz in 16 24 32 48 64 128 256 512; do
+		install -Dm644 data/icons/hicolor/${sz}x${sz}/apps/$appid.png \
+			"$pkgdir"/usr/share/icons/hicolor/${sz}x${sz}/apps/$appid.png
+	done
+}

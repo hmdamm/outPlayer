@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Outplayer
+GenericName=Media Player
+Comment=Play videos and music
+Exec=outplayer %U
+Icon=io.github.outplayer.Outplayer
+Terminal=false
+Categories=AudioVideo;Video;Player;
+Keywords=video;audio;media;player;movie;subtitles;mpv;
+StartupWMClass=outplayer
+MimeType=video/mp4;video/x-matroska;video/webm;video/x-msvideo;video/quicktime;video/mpeg;video/x-flv;video/x-ms-wmv;video/mp2t;video/3gpp;video/ogg;video/x-m4v;audio/mpeg;audio/flac;audio/x-flac;audio/mp4;audio/ogg;audio/x-wav;audio/wav;audio/aac;audio/x-matroska;audio/opus;application/x-subrip;application/vnd.apple.mpegurl;audio/x-mpegurl;

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.outplayer.Outplayer</id>
+  <name>Outplayer</name>
+  <summary>PotPlayer-style media player built on GTK 4 and libmpv</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+
+  <description>
+    <p>
+      Outplayer is a fast, lightweight, native Rust media player for Linux with a compact dark
+      window, custom-drawn controls, mouse gestures, right-click menus, and familiar keyboard
+      shortcuts that keep working under non-Latin keyboard layouts.
+    </p>
+    <ul>
+      <li>Dual switchable UI styles: Classic PotPlayer and Modern Black &amp; White Glassmorphism</li>
+      <li>Playback powered by libmpv with copy-back hardware decoding (VA-API / NVDEC)</li>
+      <li>Automatic subtitle loading with UTF-8 detection and Windows-1256 fallback</li>
+      <li>Playlist panel with automatic queuing of similar files, repeat, and shuffle</li>
+      <li>10-band audio equalizer, picture adjustments, zoom/pan, and rotation</li>
+      <li>Full screen edge-reveal controls and automatic subtitle margin adjustment</li>
+      <li>Native Wayland and X11 support with single-instance hand-off</li>
+    </ul>
+  </description>
+
+  <launchable type="desktop-id">io.github.outplayer.Outplayer.desktop</launchable>
+
+  <developer id="io.github.outplayer">
+    <name>Outplayer Contributors</name>
+  </developer>
+
+  <url type="homepage">https://github.com/hmdamm/outPlayer</url>
+  <url type="bugtracker">https://github.com/hmdamm/outPlayer/issues</url>
+  <url type="vcs-browser">https://github.com/hmdamm/outPlayer</url>
+
+  <screenshots>
+    <screenshot type="default">
+      <caption>Modern Black &amp; White Glassmorphism interface playing a dark scene with subtitles</caption>
+      <image>https://raw.githubusercontent.com/hmdamm/outPlayer/main/docs/images/modern-dark.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Modern Glassmorphism maintaining crisp contrast over bright daylight video frames</caption>
+      <image>https://raw.githubusercontent.com/hmdamm/outPlayer/main/docs/images/modern-light.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Classic PotPlayer interface with crisp window controls and minimal right-click menu</caption>
+      <image>https://raw.githubusercontent.com/hmdamm/outPlayer/main/docs/images/classic-dark.png</image>
+    </screenshot>
+  </screenshots>
+
+  <releases>
+    <release version="1.0.0" date="2026-12-25">
+      <description>
+        <p>First native Rust + GTK 4 release of Outplayer.</p>
+      </description>
+    </release>
+  </releases>
+
+  <content_rating type="oars-1.1"/>
+
+  <categories>
+    <category>AudioVideo</category>
+    <category>Video</category>
+    <category>Player</category>
+  </categories>
+
+  <keywords>
+    <keyword>video</keyword>
+    <keyword>media player</keyword>
+    <keyword>subtitles</keyword>
+    <keyword>mpv</keyword>
+  </keywords>
+
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+
+  <recommends>
+    <display_length compare="ge">360</display_length>
+  </recommends>
+</component>

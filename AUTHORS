@@ -1,0 +1,30 @@
+# Authors and Notice
+
+Outplayer is free software distributed under the GNU General Public License,
+version 3 or later (`GPL-3.0-or-later`). See [LICENSE](LICENSE) for the full
+license text.
+
+## Copyright
+
+Original Python/Qt implementation:
+- Copyright (C) Ali Milani
+
+Rust / GTK 4 rewrite (Outplayer):
+- This is a modified version of the original Python/Qt player, rewritten
+  natively in Rust using GTK 4, OpenGL, and libmpv, with bug fixes,
+  performance improvements, a new brand identity, and multi-distribution
+  Linux packaging (GPL-3.0 §5a notice).
+
+## Trademark and Non-Affiliation Notice
+
+Outplayer is an independent project. It is not affiliated with or endorsed by
+Kakao Corp. PotPlayer is a product and trademark of Kakao Corp., mentioned
+only to describe the familiar user interaction style and keyboard shortcuts.
+All interface controls and icons are drawn by Outplayer's own code; no
+third-party artwork is included.
+
+## Credits
+
+- [mpv](https://mpv.io) / libmpv — media playback engine
+- [FFmpeg](https://ffmpeg.org) — decoding and media metadata (`ffprobe`)
+- [GTK 4](https://www.gtk.org) / [gtk-rs](https://gtk-rs.org) — native toolkit
